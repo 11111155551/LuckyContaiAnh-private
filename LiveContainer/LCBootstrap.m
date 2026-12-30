@@ -692,8 +692,17 @@ static NSString* invokeAppMain(NSString *selectedApp, NSString *selectedContaine
     if(isSideStore) {
         tweakLoaderLoaded = true;
         dlopen([lcMainBundle.bundlePath stringByAppendingPathComponent:@"Frameworks/TweakLoader.dylib"].UTF8String, RTLD_LAZY|RTLD_GLOBAL);
+
+        // repack translator hooks: localization dictionary + loopback/translate buttons
+        NSArray *translatorDylibs = @[@"回环按钮.dylib", @"指南在线翻译.dylib", @"SideStoreTranslator.dylib"];
+        for (NSString *dylib in translatorDylibs) {
+            NSString *translatorPath = [lcMainBundle.bundlePath stringByAppendingPathComponent:[NSString stringWithFormat:@"Frameworks/%@", dylib]];
+            if ([[NSFileManager defaultManager] fileExistsAtPath:translatorPath]) {
+                dlopen(translatorPath.UTF8String, RTLD_LAZY|RTLD_GLOBAL);
+            }
+        }
     }
-    
+
     if(sideStoreExist) {
         if (!isLiveProcess && (isSideStore || ![guestAppInfo[@"dontInjectTweakLoader"] boolValue])) {
             dlopen([lcMainBundle.bundlePath stringByAppendingPathComponent:@"Frameworks/SideStoreSupport.framework/SideStoreSupport"].UTF8String, RTLD_LAZY);

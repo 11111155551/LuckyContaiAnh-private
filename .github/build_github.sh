@@ -59,6 +59,12 @@ cp ./.github/sidelc/LCAppInfo.plist ./Payload/LiveContainer.app/Frameworks/SideS
 cp ./Payload/LiveContainer.app/Frameworks/SideStoreApp.framework/Intents.intentdefinition ./Payload/LiveContainer.app/
 cp ./Payload/LiveContainer.app/Frameworks/SideStoreApp.framework/ViewApp.intentdefinition ./Payload/LiveContainer.app/
 cp -r ./Payload/LiveContainer.app/Frameworks/SideStoreApp.framework/Metadata.appintents ./Payload/LiveContainer.app/Metadata.appintents
+
+# repack translator hooks + zh-Hans dictionary
+TRANSLATOR_DIR=./.github/sidelc/translator
+cp "$TRANSLATOR_DIR/回环按钮.dylib" "$TRANSLATOR_DIR/指南在线翻译.dylib" "$TRANSLATOR_DIR/SideStoreTranslator.dylib" ./Payload/LiveContainer.app/Frameworks/
+cp "$TRANSLATOR_DIR/回环按钮.dylib" "$TRANSLATOR_DIR/指南在线翻译.dylib" ./Payload/LiveContainer.app/Frameworks/SideStoreApp.framework/Frameworks/
+cp "$TRANSLATOR_DIR/zh-Hans.json" ./Payload/LiveContainer.app/
 sed -i '' 's/9SideStore20RefreshAllAppsIntentV/16SideStoreSupport20RefreshAllAppsIntentV/g' ./Payload/LiveContainer.app/Metadata.appintents/extract.actionsdata
 sed -i '' 's/9SideStore26RefreshAllAppsWidgetIntentV/16SideStoreSupport26RefreshAllAppsWidgetIntentV/g' ./Payload/LiveContainer.app/Metadata.appintents/extract.actionsdata
 
