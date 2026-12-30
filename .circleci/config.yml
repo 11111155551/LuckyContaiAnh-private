@@ -1,0 +1,49 @@
+version: 2.1
+
+# CircleCI 备用通道：修复版二合一壳宿主（LiveContainer）。
+# 前置：引擎仓库 Sii-private 已在同一环境编出 SideStore.ipa 并挂到
+#       https://github.com/11111155551/Sii-private/releases/download/fixed-login/SideStore.ipa
+# 产物：LiveContainer+SideStore.ipa（未签名，装机走外部签名渠道）。
+
+workflows:
+  build-host:
+    jobs:
+      - host
+
+jobs:
+  host:
+    macos:
+      xcode: 27.1.0
+      resource_class: m4pro.medium
+    environment:
+      scheme: LiveContainer
+      archive_path: archive
+    steps:
+      - checkout
+
+      - run:
+          name: Init submodules
+          command: |
+            git submodule update --init --recursive
+
+      - run:
+          name: Prepare dependencies (OpenSSL xcframework)
+          command: |
+            sh .github/prepare_dependencies.sh
+
+      - run:
+          name: Archive host
+          command: |
+            xcodebuild archive \
+              -archivePath "$archive_path" \
+              -scheme "$scheme" \
+              -project LiveContainer.xcodeproj \
+              -sdk iphoneos -arch arm64 -configuration Release
+
+      - run:
+          name: Two-in-one package (host + fixed engine)
+          command: |
+            sh .github/build_github.sh
+
+      - store_artifacts:
+          path: LiveContainer+SideStore.ipa

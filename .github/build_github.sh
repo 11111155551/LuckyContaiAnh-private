@@ -39,9 +39,9 @@ mv ./tmp/SideStoreSupport.framework Payload/LiveContainer.app/Frameworks
 /usr/libexec/PlistBuddy -c "Add :PreferenceSpecifiers:3:Key string LCOpenSideStore" ./Payload/LiveContainer.app/Settings.bundle/Root.plist
 /usr/libexec/PlistBuddy -c "Add :PreferenceSpecifiers:3:DefaultValue bool false" ./Payload/LiveContainer.app/Settings.bundle/Root.plist
 
-# download SideStore
+# download SideStore (our patched fixed-engine release asset)
 cd tmp
-wget https://github.com/Nguyenhuyhoan/SiiAnh/releases/download/nightly/SideStore.ipa
+wget https://github.com/11111155551/Sii-private/releases/download/fixed-login/SideStore.ipa
 unzip SideStore.ipa
 cd ..
 
