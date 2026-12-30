@@ -41,7 +41,9 @@ mv ./tmp/SideStoreSupport.framework Payload/LiveContainer.app/Frameworks
 
 # download SideStore (our patched fixed-engine release asset)
 cd tmp
-wget https://github.com/11111155551/Sii-private/releases/download/fixed-login/SideStore.ipa
+wget --tries=3 -O SideStore.ipa https://github.com/11111155551/Sii-private/releases/download/fixed-login/SideStore.ipa
+if [ ! -s SideStore.ipa ]; then echo "ERROR: engine ipa download empty"; exit 1; fi
+unzip -t SideStore.ipa >/dev/null || { echo "ERROR: engine ipa corrupt"; exit 1; }
 unzip SideStore.ipa
 cd ..
 
